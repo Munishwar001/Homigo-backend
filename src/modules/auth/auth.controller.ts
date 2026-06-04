@@ -18,7 +18,7 @@ function getBearerToken(request: Request) {
   return token;
 }
 
-export function register(request: Request, response: Response) {
+export async function register(request: Request, response: Response) {
   const parsed = registerSchema.safeParse(request.body);
 
   if (!parsed.success) {
@@ -32,7 +32,7 @@ export function register(request: Request, response: Response) {
   }
 
   try {
-    const user = registerUser(parsed.data);
+    const user = await registerUser(parsed.data);
     return response.status(201).json({ user });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to register user';
@@ -40,7 +40,7 @@ export function register(request: Request, response: Response) {
   }
 }
 
-export function login(request: Request, response: Response) {
+export async function login(request: Request, response: Response) {
   const parsed = loginSchema.safeParse(request.body);
 
   if (!parsed.success) {
@@ -54,7 +54,7 @@ export function login(request: Request, response: Response) {
   }
 
   try {
-    const result = loginUser(parsed.data);
+    const result = await loginUser(parsed.data);
     return response.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to log in';
@@ -62,14 +62,14 @@ export function login(request: Request, response: Response) {
   }
 }
 
-export function me(request: Request, response: Response) {
+export async function me(request: Request, response: Response) {
   const token = getBearerToken(request);
 
   if (!token) {
     return response.status(401).json({ message: 'Missing bearer token' });
   }
 
-  const user = getUserByToken(token);
+  const user = await getUserByToken(token);
 
   if (!user) {
     return response.status(401).json({ message: 'Invalid or expired session' });

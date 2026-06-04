@@ -2,6 +2,12 @@
 
 Minimal Express backend built with TypeScript.
 
+## Environment
+
+- Copy `.env.example` to `.env` before running the app.
+- Set `DATABASE_URL` to your PostgreSQL connection string.
+- `PORT` is optional and defaults to `5100`.
+
 ## Scripts
 
 - `npm run dev` - Start the development server with TypeScript watch mode.

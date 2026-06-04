@@ -1,8 +1,6 @@
 import { createApp } from './app.js';
 
-console.log('Starting server...');
-console.log(`Number(process.env.PORT): ${Number(process.env.PORT)}`);
-const port = Number(process.env.PORT) || 5000;
+const port = Number(process.env.PORT) || 5100;
 const app = createApp();
 
 app.listen(port, () => {
